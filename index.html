@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GLOWHOUS | Skincare E-commerce</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+    <!-- KALIWA: Logo -->
+  <h1>GLOWHOUS</h1>
+
+  <!-- GITNA: Nav Items -->
+  <nav>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#shop">Shop</a></li>
+      <li><a href="#product">Product</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+  </nav>
+
+  <!-- KANAN: Search Bar + User & Cart Icons -->
+  <div class="header-right">
+    <form class="search-bar" action="#search">
+      <input type="text" placeholder="Search for products..." name="search" />
+      <button type="submit" aria-label="Search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </button>
+    </form>
+
+    <div class="header-icons">
+      <a href="#user" aria-label="Account">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+      </a>
+      <a href="#cart" aria-label="Cart">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <path d="M16 10a4 4 0 0 1-8 0"></path>
+        </svg>
+       </a>
+    </div>
+  </div>
+</header>
+
+    <!-- 2. MAIN CONTENT -->
+    <main>
+      <!-- Hero Banner Section -->
+      <section id="home" class="hero">
+        <div class="hero-content">
+          <span class="tagline">CLEAN &amp; GENTLE SKINCARE</span>
+          <h2>Reveal Your Natural, Everyday Glow</h2>
+          <p>
+            Formulated with hydrating botanicals and skin-loving actives designed
+            for a healthy, radiant barrier.
+          </p>
+          <div class="hero-buttons">
+            <a href="#shop" class="btn-primary">Shop Now</a>
+            <a href="#product" class="btn-secondary">Explore Collection</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Trust Badges / Feature Bar -->
+      <section class="trust-badges">
+        <div class="badges-container">
+          <!-- Item 1: 100% Original -->
+          <div class="badge-item">
+            <div class="badge-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <polyline points="9 12 11 14 15 10"></polyline>
+              </svg>
+            </div>
+            <div class="badge-text">
+              <h3>100% Original</h3>
+              <p>Authentic &amp; trusted brands</p>
+            </div>
+          </div>
+
+          <!-- Item 2: Expert Approved -->
+          <div class="badge-item">
+            <div class="badge-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="8.5" cy="7" r="4"></circle>
+                <polyline points="17 11 19 13 23 9"></polyline>
+              </svg>
+            </div>
+            <div class="badge-text">
+              <h3>Expert Approved</h3>
+              <p>Dermatologically tested</p>
+            </div>
+          </div>
+
+          <!-- Item 3: Fast Delivery -->
+          <div class="badge-item">
+            <div class="badge-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="1" y="3" width="15" height="13"></rect>
+                <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+                <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                <circle cx="18.5" cy="18.5" r="2.5"></circle>
+              </svg>
+            </div>
+            <div class="badge-text">
+              <h3>Fast Delivery</h3>
+              <p>At your doorstep</p>
+            </div>
+          </div>
+
+          <!-- Item 4: Easy Returns -->
+          <div class="badge-item">
+            <div class="badge-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="23 4 23 10 17 10"></polyline>
+                <polyline points="1 20 1 14 7 14"></polyline>
+                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+              </svg>
+            </div>
+            <div class="badge-text">
+              <h3>Easy Returns</h3>
+              <p>Hassle-free returns</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Best Sellers -->
+      <section id="best-sellers" class="best-sellers" aria-labelledby="best-sellers-title">
+        <div class="section-header">
+          <div>
+            <h3 id="best-sellers-title">Best Sellers</h3>
+            <p>GLOWHOUS favorites for your everyday skincare routine</p>
+          </div>
+          <a class="view-all-categories" href="#shop">Explore the collection <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="product-grid">
+          <article class="product-card">
+            <div class="product-image-wrap">
+              <span class="product-badge">BEST SELLER</span>
+              <img src="images/facial cleanser-glowhous copy.jpeg" alt="GLOWHOUS facial cleanser" />
+            </div>
+            <div class="product-info">
+              <h3>Gentle Facial Cleanser</h3>
+              <p>A fresh start for your daily routine</p>
+              <div class="product-rating" aria-label="Rated 4.8 out of 5">★★★★★ <span>4.8 (124)</span></div>
+              <strong>₱399</strong>
+              <button class="product-link add-to-cart-button" type="button">
+                <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 3h2l2.4 12.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.6L21 8H6"></path>
+                  <circle cx="10" cy="20" r="1"></circle>
+                  <circle cx="18" cy="20" r="1"></circle>
+                </svg>
+                <span>Add to Cart</span>
+              </button>
+            </div>
+          </article>
+          <article class="product-card">
+            <div class="product-image-wrap">
+              <span class="product-badge">BEST SELLER</span>
+              <img src="images/Serum.jpeg" alt="GLOWHOUS serum" />
+            </div>
+            <div class="product-info">
+              <h3>Glow Serum</h3>
+              <p>A lightweight boost for radiant-looking skin</p>
+              <div class="product-rating" aria-label="Rated 4.9 out of 5">★★★★★ <span>4.9 (98)</span></div>
+              <strong>₱599</strong>
+              <button class="product-link add-to-cart-button" type="button"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h2l2.4 12.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.6L21 8H6"></path><circle cx="10" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg><span>Add to Cart</span></button>
+            </div>
+          </article>
+          <article class="product-card">
+            <div class="product-image-wrap">
+              <span class="product-badge">BEST SELLER</span>
+              <img src="images/moisturizer.jpeg" alt="GLOWHOUS moisturizer" />
+            </div>
+            <div class="product-info">
+              <h3>Daily Moisturizer</h3>
+              <p>Comforting hydration for every day</p>
+              <div class="product-rating" aria-label="Rated 4.8 out of 5">★★★★★ <span>4.8 (76)</span></div>
+              <strong>₱499</strong>
+              <button class="product-link add-to-cart-button" type="button"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h2l2.4 12.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.6L21 8H6"></path><circle cx="10" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg><span>Add to Cart</span></button>
+            </div>
+          </article>
+          <article class="product-card">
+            <div class="product-image-wrap">
+              <span class="product-badge">BEST SELLER</span>
+              <img src="images/sunscreen.jpeg" alt="GLOWHOUS sunscreen" />
+            </div>
+            <div class="product-info">
+              <h3>Daily Sunscreen</h3>
+              <p>Everyday sun care for your routine</p>
+              <div class="product-rating" aria-label="Rated 4.7 out of 5">★★★★★ <span>4.7 (63)</span></div>
+              <strong>₱449</strong>
+              <button class="product-link add-to-cart-button" type="button"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h2l2.4 12.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.6L21 8H6"></path><circle cx="10" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg><span>Add to Cart</span></button>
+            </div>
+          </article>
+        </div>
+      </section>
+      <!-- Promotional Banner -->
+      <section class="promo-banner" aria-labelledby="promo-title">
+        <div class="promo-content">
+          <span class="promo-tag">A LITTLE SOMETHING FOR YOUR SKIN</span>
+          <h2 id="promo-title">Your glow routine, 15% off</h2>
+          <p>Find your daily favorites and enjoy a little extra care with your first order.</p>
+          <a href="#shop" class="btn-primary">Shop the Offer</a>
+        </div>
+      </section>
+
+      <!-- SHOP BY CATEGORY SECTION -->
+<section id="shop" class="categories">
+  <div class="section-header">
+    <div>
+      <h3>Shop by Category</h3>
+      <p>Targeted skincare essentials tailored for your daily routine</p>
+    </div>
+    <a class="view-all-categories" href="#shop">View All Categories <span aria-hidden="true">→</span></a>
+  </div>
+
+  <div class="category-grid">
+    <!-- Category 1: Cleansers -->
+    <a href="#cleansers" class="category-card">
+      <img src="images/facial cleanser-glowhous copy.jpeg" alt="GLOWHOUS facial cleanser" />
+      <h3>Cleansers</h3>
+      <span>12 Products</span>
+    </a>
+
+    <!-- Category 2: Serums -->
+    <a href="#serums" class="category-card">
+      <img src="images/Serum.jpeg" alt="GLOWHOUS serum" />
+      <h3>Serums</h3>
+      <span>18 Products</span>
+    </a>
+
+    <!-- Category 3: Moisturizers -->
+    <a href="#moisturizers" class="category-card">
+      <img src="images/moisturizer.jpeg" alt="GLOWHOUS moisturizer" />
+      <h3>Moisturizers</h3>
+      <span>15 Products</span>
+    </a>
+
+    <!-- Category 4: Sunscreen -->
+    <a href="#sunscreen" class="category-card">
+      <img src="images/sunscreen.jpeg" alt="GLOWHOUS sunscreen" />
+      <h3>Sunscreen</h3>
+      <span>9 Products</span>
+    </a>
+  </div>
+</section>
+
+    </main>
+
+    <footer class="site-footer" id="about">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <a class="footer-logo" href="#home">GLOWHOUS</a>
+          <p>Gentle, thoughtful skincare for your everyday glow.</p>
+        </div>
+        <div class="footer-column">
+          <h3>Shop</h3>
+          <a href="#shop">Shop all categories</a>
+          <a href="#best-sellers">Best sellers</a>
+          <a href="#promo-title">Current offer</a>
+        </div>
+        <div class="footer-column">
+          <h3>Customer Care</h3>
+          <a href="#about">Contact us</a>
+          <a href="#about">Shipping &amp; returns</a>
+          <a href="#about">FAQs</a>
+        </div>
+        <div class="footer-column">
+          <h3>Stay in the Glow</h3>
+          <p>Follow along for skincare tips and GLOWHOUS updates.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 GLOWHOUS. All rights reserved.</span>
+        <span>Made with care for your everyday routine.</span>
+      </div>
+    </footer>
+  </body>
+</html>
+

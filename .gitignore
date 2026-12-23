@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.env
+.vscode/
+
+# Keep the application, templates, static assets, and seeded database tracked.
+!app.py
+!glowhous.db
+!templates/
+!static/

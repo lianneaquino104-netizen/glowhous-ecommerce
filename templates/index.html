@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GLOWHOUS | Skincare E-commerce</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  </head>
+  <body>
+    <header>
+      <a class="header-brand" href="#home"><h1>GLOWHOUS</h1></a>
+      <nav aria-label="Main navigation">
+        <ul><li><a href="#home">Home</a></li><li><a href="#shop">Shop</a></li><li><a href="#best-sellers">Best Sellers</a></li><li><a href="#about">About</a></li></ul>
+      </nav>
+      <div class="header-right">
+        <form class="search-bar" role="search" onsubmit="return false">
+          <input type="search" placeholder="Search for products..." aria-label="Search products" />
+          <button type="button" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg></button>
+        </form>
+        <div class="header-icons">
+          <a href="#about" aria-label="Account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></a>
+          <button class="cart-toggle" type="button" aria-label="Open shopping cart" aria-controls="cart-drawer" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><path d="M3 6h18M16 10a4 4 0 0 1-8 0"></path></svg>
+            <span class="cart-count" aria-live="polite">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="home" class="hero">
+        <div class="hero-content"><span class="tagline">CLEAN &amp; GENTLE SKINCARE</span><h2>Reveal Your Natural, Everyday Glow</h2><p>Formulated with hydrating botanicals and skin-loving actives designed for a healthy, radiant barrier.</p><div class="hero-buttons"><a href="#shop" class="btn-primary">Shop Now</a><a href="#best-sellers" class="btn-secondary">Explore Collection</a></div></div>
+      </section>
+
+      <section class="trust-badges" aria-label="Shopping benefits"><div class="badges-container">
+        <div class="badge-item"><div class="badge-icon">♡</div><div class="badge-text"><h3>100% Original</h3><p>Authentic &amp; trusted care</p></div></div>
+        <div class="badge-item"><div class="badge-icon">✦</div><div class="badge-text"><h3>Expert Approved</h3><p>Made for daily routines</p></div></div>
+        <div class="badge-item"><div class="badge-icon">➜</div><div class="badge-text"><h3>Fast Delivery</h3><p>At your doorstep</p></div></div>
+        <div class="badge-item"><div class="badge-icon">↻</div><div class="badge-text"><h3>Easy Returns</h3><p>Hassle-free returns</p></div></div>
+      </div></section>
+
+      <section id="best-sellers" class="best-sellers" aria-labelledby="best-sellers-title">
+        <div class="section-header"><div><h2 id="best-sellers-title">Best Sellers</h2><p>GLOWHOUS favorites for your everyday skincare routine</p></div><a class="view-all-categories" href="#shop">Explore the collection <span aria-hidden="true">→</span></a></div>
+        <div class="product-grid">
+          {% for product in products if product.is_bestseller %}
+          <article class="product-card" data-product-id="{{ product.id }}" data-category="{{ product.category|lower }}">
+            <div class="product-image-wrap"><span class="product-badge">BEST SELLER</span><img src="{{ url_for('static', filename=product.image_path) }}" alt="{{ product.name }}" /></div>
+            <div class="product-info"><h3>{{ product.name }}</h3><p>{{ product.subtitle }}</p><div class="product-rating" aria-label="Rated {{ '%.1f'|format(product.rating) }} out of 5">★★★★★ <span>{{ '%.1f'|format(product.rating) }} ({{ product.reviews_count }})</span></div><strong>₱{{ '%.2f'|format(product.price) }}</strong><button class="product-link add-to-cart-button" type="button" data-add-to-cart="{{ product.id }}"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h2l2.4 12.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.6L21 8H6"></path><circle cx="10" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg><span>Add to Cart</span></button></div>
+          </article>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section class="promo-banner" aria-labelledby="promo-title"><div class="promo-content"><span class="promo-tag">A LITTLE SOMETHING FOR YOUR SKIN</span><h2 id="promo-title">Your glow routine, 15% off</h2><p>Find your daily favorites and enjoy a little extra care with your first order.</p><a href="#shop" class="btn-primary">Shop the Offer</a></div></section>
+
+      <section id="shop" class="categories" aria-labelledby="shop-title">
+        <div class="section-header"><div><h2 id="shop-title">Shop by Category</h2><p>Targeted skincare essentials tailored for your daily routine</p></div></div>
+        <div class="category-grid">
+          {% for category in categories %}
+          <button class="category-card" type="button" data-category-filter="{{ category|lower }}" aria-label="Shop {{ category }}">
+            <img src="{{ url_for('static', filename=category_images[category]) }}" alt="GLOWHOUS {{ category|lower }}" /><h3>{{ category }}</h3><span>{{ category_counts[category] }} Products</span>
+          </button>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section id="products" class="all-products" aria-labelledby="products-title">
+        <div class="section-header"><div><h2 id="products-title">Our Products</h2><p class="filter-status" aria-live="polite">Explore all skincare essentials</p></div><button class="show-all-button" type="button" hidden>Show All</button></div>
+        <div class="product-grid catalog-grid">
+          {% for product in products %}
+          <article class="product-card" data-product-id="{{ product.id }}" data-category="{{ product.category|lower }}">
+            <div class="product-image-wrap">{% if product.is_bestseller %}<span class="product-badge">BEST SELLER</span>{% endif %}<img src="{{ url_for('static', filename=product.image_path) }}" alt="{{ product.name }}" /></div>
+            <div class="product-info"><h3>{{ product.name }}</h3><p>{{ product.subtitle }}</p><div class="product-rating" aria-label="Rated {{ '%.1f'|format(product.rating) }} out of 5">★★★★★ <span>{{ '%.1f'|format(product.rating) }} ({{ product.reviews_count }})</span></div><strong>₱{{ '%.2f'|format(product.price) }}</strong><button class="product-link add-to-cart-button" type="button" data-add-to-cart="{{ product.id }}"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h2l2.4 12.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.6L21 8H6"></path><circle cx="10" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg><span>Add to Cart</span></button></div>
+          </article>
+          {% endfor %}
+        </div>
+      </section>
+    </main>
+
+    <div class="cart-backdrop" hidden></div>
+    <aside id="cart-drawer" class="cart-drawer" aria-label="Shopping cart" aria-hidden="true">
+      <div class="cart-drawer-header"><h2>Your Cart <span class="drawer-count">(0)</span></h2><button class="cart-close" type="button" aria-label="Close cart">×</button></div>
+      <div class="cart-items"><p class="cart-empty">Your cart is empty.</p></div>
+      <div class="cart-summary">
+        <div class="cart-subtotal-row"><span>Subtotal</span><strong class="cart-subtotal">₱0.00</strong></div>
+        <div id="checkout-panel" class="checkout-panel" aria-hidden="true">
+          <button class="checkout-back" type="button">← Back to Cart Items</button>
+          <form id="checkout-form" class="checkout-form">
+            <h3>Checkout details</h3>
+            <label>Customer Name<input name="customer_name" autocomplete="name" required /></label>
+            <label>Email<input name="customer_email" type="email" autocomplete="email" required /></label>
+            <label>Shipping Address<textarea name="shipping_address" autocomplete="street-address" rows="2" required></textarea></label>
+          </form>
+        </div>
+        <p class="checkout-message" role="status" aria-live="polite"></p>
+        <button class="checkout-button" type="button" form="checkout-form" aria-expanded="false" aria-controls="checkout-panel" disabled>Proceed to Checkout</button>
+      </div>
+    </aside>
+    <footer class="site-footer" id="about"><div class="footer-main"><div class="footer-brand"><a class="footer-logo" href="#home">GLOWHOUS</a><p>Gentle, thoughtful skincare for your everyday glow.</p></div><div class="footer-column"><h3>Shop</h3><a href="#shop">Shop categories</a><a href="#best-sellers">Best sellers</a><a href="#promo-title">Current offer</a></div><div class="footer-column"><h3>Customer Care</h3><a href="mailto:hello@glowhous.example">Contact us</a><a href="#about">Shipping &amp; returns</a><a href="#about">FAQs</a></div><div class="footer-column"><h3>Stay in the Glow</h3><p>Follow along for skincare tips and GLOWHOUS updates.</p></div></div><div class="footer-bottom"><span>© 2026 GLOWHOUS. All rights reserved.</span><span>Made with care for your everyday routine.</span></div></footer>
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+  </body>
+</html>
